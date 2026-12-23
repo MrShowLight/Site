@@ -117,23 +117,52 @@ const C=`Абиссинская|30–80|12–15|активная, любопыт
 Шартрёз|50–120|12–15|тихий, умный|суставы, почки
 Экзотическая короткошёрстная|30–80|10–15|плюшевый флегматик|дыхание, глаза, почки
 Японский бобтейл|50–120|12–18|весёлый, болтливый|бережный уход за хвостом`;
+const B=`Волнистый попугай|1–5 тыс.|8–15|общительный, болтливый|ожирение, клещ|Melopsittacus undulatus
+Корелла|4–15 тыс.|15–25|ласковая, свистит|перьевая пыль, крики|Nymphicus hollandicus
+Неразлучник розовощёкий|3–10 тыс.|10–20|бойкий|кусается, шумит|Agapornis roseicollis
+Неразлучник Фишера|4–10 тыс.|10–20|подвижный|шум, ревность|Agapornis fischeri
+Жако|80–250 тыс.|40–60|очень умный|выщипывает перья, стресс|Psittacus erithacus
+Ожереловый попугай|15–40 тыс.|20–30|умный, независимый|громкий крик|Psittacula krameri
+Александрийский попугай|40–90 тыс.|25–35|спокойный, говорящий|сильный клюв|Psittacula eupatria
+Синелобый амазон|100–250 тыс.|40–60|артистичный|ожирение, агрессия весной|Amazona aestiva
+Сине-жёлтый ара|250–600 тыс.|50–60|общительный гигант|громкий, нужен простор|Ara ararauna
+Какаду гоффина|150–350 тыс.|35–50|озорной, ласковый|всё грызёт, крики|Cacatua goffiniana
+Монах|15–40 тыс.|20–30|разговорчивый|шум|Myiopsitta monachus
+Зеленощёкая пиррура|15–40 тыс.|15–25|игривая|покусывает|Pyrrhura molinae
+Солнечная аратинга|30–80 тыс.|20–30|весёлая|очень громкая|Aratinga solstitialis
+Благородный попугай|80–200 тыс.|30–50|тихий, спокойный|чувствителен к питанию|Eclectus roratus
+Воробьиный попугай|8–25 тыс.|15–20|маленький, смелый|кусается|Forpus coelestis`,F=`Гуппи|50–200|2–3|мирная, плодовитая|быстро размножается|Poecilia reticulata
+Неон голубой|50–150|3–5|стайный|чувствителен к новой воде|Paracheirodon innesi
+Петушок|150–1500|2–4|самцы дерутся|гниль плавников|Betta splendens
+Золотая рыбка|100–1000|10–15|спокойная|нужен большой объём|Carassius auratus
+Скалярия|150–600|8–12|величавая|ест мелких рыб|Pterophyllum scalare
+Данио рерио|50–150|3–5|шустрый, стайный|выпрыгивает|Danio rerio
+Меченосец|60–200|3–5|активный|самцы задираются|Xiphophorus hellerii
+Моллинезия|60–250|3–5|мирная|нужна жёсткая вода|Poecilia sphenops
+Пецилия|50–150|3–4|дружелюбная|перенаселение|Xiphophorus maculatus
+Барбус суматранский|60–150|4–7|задиристый, стайный|щиплет плавники|Puntigrus tetrazona
+Коридорас крапчатый|80–250|5–10|тихий донный сомик|ранит усики о грунт|Corydoras paleatus
+Анциструс|80–300|7–12|чистильщик|много отходов|Ancistrus
+Гурами жемчужный|150–400|4–8|спокойный|стесняется шумных соседей|Trichopodus leerii
+Тернеция|50–150|4–5|бойкая|может щипать плавники|Gymnocorymbus ternetzi
+Радужница неоновая|150–400|4–6|подвижная, стайная|нужен простор|Melanotaenia praecox`;
 const T={cats:'Коты как домашние питомцы',dogs:'Собаки как домашние питомцы',birds:'Попугаи как домашние питомцы',fish:'Рыбки в аквариумах как домашние питомцы'};
 const I={cats:'Кошкам нужны лоток, когтеточка, высокие места, прививки и стерилизация.',dogs:'Собакам нужны ежедневные прогулки, дрессировка, прививки и защита от паразитов.',
-birds:'<p>Попугаям нужны просторная клетка, общение, зерносмесь, овощи и тишина ночью. Опасны авокадо, шоколад, перегретый тефлон и сквозняки.</p><ul><li>Волнистый: 1–5 тыс. ₽, 8–12 лет, общительный</li><li>Корелла: 4–12 тыс. ₽, 15–25 лет, ласковая</li><li>Неразлучник: 3–10 тыс. ₽, 10–20 лет, бойкий</li><li>Жако: 80–250 тыс. ₽, 40–60 лет, очень умный, может выщипывать перья</li></ul>',
-fish:'<p>Перед заселением аквариум должен «созреть» 3–4 недели. Нужны фильтр, при необходимости нагреватель, подмена 20–30% воды в неделю. Не перекармливайте.</p><ul><li>Гуппи: 2–3 года, неприхотливы</li><li>Неон: 3–5 лет, держать стаей</li><li>Петушок: 2–4 года, самцов по одному</li><li>Золотая рыбка: 10–15 лет, нужен большой объём</li></ul>'};
-const P=[];for(const[k,s]of[['cats',C],['dogs',D]])s.split('\n').forEach(l=>{const a=l.split('|');P.push({k,a,id:k+'-'+P.length,n:a[0]})});
+birds:'Попугаям нужны просторная клетка, общение, зерносмесь и овощи. Опасны авокадо, шоколад, перегретый тефлон и сквозняки.',
+fish:'Перед заселением аквариум должен «созреть» 3–4 недели. Нужны фильтр и подмена 20–30% воды в неделю. Не перекармливайте.'};
+const P=[];for(const[k,s]of[['cats',C],['dogs',D],['birds',B],['fish',F]])s.split('\n').forEach(l=>{const a=l.split('|');P.push({k,a,id:k+'-'+P.length,n:a[0]})});
 const all=[...Object.entries(T).map(([id,n])=>({id,n})),...P];
 const list=k=>'<div class="l">'+P.filter(p=>p.k==k).map(p=>`<a href="#${p.id}">${p.n}</a>`).join('')+'</div>';
 const EN="Abyssinian,Australian Mist,American Bobtail,American Wirehair,American Shorthair,American Curl,Anatolian,Arabian Mau,Balinese,Bengal,Bombay,Brazilian Shorthair,British Longhair,British Shorthair,Burmese,Burmilla,Havana Brown,Himalayan,Devon Rex,Donskoy,European Shorthair,Egyptian Mau,California Spangled,Kanaani,Caracat,Karelian Bobtail,Cymric,Korat,Cornish Rex,Kurilian Bobtail,Khao Manee,LaPerm,Lykoi,Munchkin,Maine Coon,Mekong Bobtail,Minuet,Manx,Neva Masquerade,German Rex,Nebelung,Norwegian Forest,Oriental Longhair,Oriental Shorthair,Ocicat,Persian,Peterbald,Pixie-bob,Ragamuffin,Russian Blue,Ragdoll,Savannah,Seychellois,Selkirk Rex,Siamese,Siberian,Singapura,Snowshoe,Sokoke,Somali,Thai,Toyger,Tonkinese,Traditional Longhair,Turkish Angora,Turkish Van,Ural Rex,Ceylon,Chausie,Chartreux,Exotic Shorthair,Japanese Bobtail,German Spitz,Chihuahua,Pembroke Welsh Corgi,German Shepherd,Labrador Retriever,Yorkshire Terrier,Poodle,Jack Russell Terrier,French Bulldog,Golden Retriever,Beagle,Dachshund,Australian Shepherd,Cavalier King Charles Spaniel,Dobermann,Boxer,Rottweiler,Central Asian Shepherd,Caucasian Shepherd,Shiba Inu".split(',');
 async function photos(p){const box=document.getElementById('ph');
-const term=EN[P.indexOf(p)]+(p.k=='cats'?' cat':' dog');
+const term=p.a[5]||EN[P.indexOf(p)]+(p.k=='cats'?' cat':' dog');
 try{const r=await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url&iiurlwidth=500&gsrsearch='+encodeURIComponent('"'+term+'" filetype:bitmap'));
 const a=Object.values((await r.json()).query?.pages||{}).sort((x,y)=>x.index-y.index);
 box.innerHTML=a.length?a.map(x=>`<a href="${x.imageinfo[0].descriptionurl}" target="_blank"><img src="${x.imageinfo[0].thumburl}" alt="${p.n}"></a>`).join(''):'Фото не найдены';
 }catch(e){box.textContent='Не удалось загрузить фото. Проверьте интернет и обновите страницу.'}}
 function show(){const h=location.hash.slice(1),p=P.find(x=>x.id==h);
-m.innerHTML=p?`<p><a style="color:inherit" href="#${p.k}">← ${T[p.k]}</a></p><article><h1>${p.n}</h1><div id="ph">Загружаю фото…</div><dl><dt>Цена (примерно)</dt><dd>${p.a[1]} тыс. ₽</dd><dt>Продолжительность жизни</dt><dd>${p.a[2]} лет</dd><dt>Характер</dt><dd>${p.a[3]}</dd><dt>Возможные проблемы</dt><dd>${p.a[4]}</dd></dl></article>`
-:T[h]?`<h1>${T[h]}</h1><p>${I[h]}</p>${h=='cats'||h=='dogs'?list(h):''}`
+m.innerHTML=p?`<p><a style="color:inherit" href="#${p.k}">← ${T[p.k]}</a></p><article><h1>${p.n}</h1><div id="ph">Загружаю фото…</div><dl><dt>Цена (примерно)</dt><dd>${p.a[1]}${p.k=='cats'||p.k=='dogs'?' тыс.':''} ₽</dd><dt>Продолжительность жизни</dt><dd>${p.a[2]} лет</dd><dt>Характер</dt><dd>${p.a[3]}</dd><dt>Возможные проблемы</dt><dd>${p.a[4]}</dd></dl></article>`
+:T[h]?`<h1>${T[h]}</h1><p>${I[h]}</p>${list(h)}`
 :'<h1>Кого хотите завести?</h1><p>Выберите раздел выше или начните набирать название в поиске.</p>';if(p)photos(p);scrollTo(0,0)}
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').trim();
 function dist(a,b){let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let d=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const t=r[j];r[j]=Math.min(t+1,r[j-1]+1,d+(a[i-1]!=b[j-1]));d=t}}return r[b.length]}
