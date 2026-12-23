@@ -18,6 +18,7 @@ main{max-width:860px;margin:auto;padding:0 16px 40px}
 .l{display:flex;flex-wrap:wrap;gap:8px}
 article{background:var(--card);border-left:8px solid var(--lime);border-radius:10px;padding:4px 18px}
 dt{font-weight:700;color:var(--blue);filter:brightness(1.2);margin-top:12px}dd{margin:0}
+#ph{display:flex;flex-wrap:wrap;gap:8px}#ph a{flex:1 1 200px}#ph img{width:100%;height:200px;object-fit:cover;border-radius:8px}
 </style></head><body>
 <header><a href="#home">Энциклопедия питомцев</a><div class="s"><input id="q" type="search" placeholder="Поиск" autocomplete="off" aria-label="Поиск"><div id="sg"></div></div></header>
 <nav><a href="#cats">Коты</a><a href="#dogs">Собаки</a><a href="#birds">Попугаи</a><a href="#fish">Рыбки</a></nav>
@@ -123,10 +124,17 @@ fish:'<p>Перед заселением аквариум должен «соз�
 const P=[];for(const[k,s]of[['cats',C],['dogs',D]])s.split('\n').forEach(l=>{const a=l.split('|');P.push({k,a,id:k+'-'+P.length,n:a[0]})});
 const all=[...Object.entries(T).map(([id,n])=>({id,n})),...P];
 const list=k=>'<div class="l">'+P.filter(p=>p.k==k).map(p=>`<a href="#${p.id}">${p.n}</a>`).join('')+'</div>';
+const EN="Abyssinian,Australian Mist,American Bobtail,American Wirehair,American Shorthair,American Curl,Anatolian,Arabian Mau,Balinese,Bengal,Bombay,Brazilian Shorthair,British Longhair,British Shorthair,Burmese,Burmilla,Havana Brown,Himalayan,Devon Rex,Donskoy,European Shorthair,Egyptian Mau,California Spangled,Kanaani,Caracat,Karelian Bobtail,Cymric,Korat,Cornish Rex,Kurilian Bobtail,Khao Manee,LaPerm,Lykoi,Munchkin,Maine Coon,Mekong Bobtail,Minuet,Manx,Neva Masquerade,German Rex,Nebelung,Norwegian Forest,Oriental Longhair,Oriental Shorthair,Ocicat,Persian,Peterbald,Pixie-bob,Ragamuffin,Russian Blue,Ragdoll,Savannah,Seychellois,Selkirk Rex,Siamese,Siberian,Singapura,Snowshoe,Sokoke,Somali,Thai,Toyger,Tonkinese,Traditional Longhair,Turkish Angora,Turkish Van,Ural Rex,Ceylon,Chausie,Chartreux,Exotic Shorthair,Japanese Bobtail,German Spitz,Chihuahua,Pembroke Welsh Corgi,German Shepherd,Labrador Retriever,Yorkshire Terrier,Poodle,Jack Russell Terrier,French Bulldog,Golden Retriever,Beagle,Dachshund,Australian Shepherd,Cavalier King Charles Spaniel,Dobermann,Boxer,Rottweiler,Central Asian Shepherd,Caucasian Shepherd,Shiba Inu".split(',');
+async function photos(p){const box=document.getElementById('ph');
+const term=EN[P.indexOf(p)]+(p.k=='cats'?' cat':' dog');
+try{const r=await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url&iiurlwidth=500&gsrsearch='+encodeURIComponent('"'+term+'" filetype:bitmap'));
+const a=Object.values((await r.json()).query?.pages||{}).sort((x,y)=>x.index-y.index);
+box.innerHTML=a.length?a.map(x=>`<a href="${x.imageinfo[0].descriptionurl}" target="_blank"><img src="${x.imageinfo[0].thumburl}" alt="${p.n}"></a>`).join(''):'Фото не найдены';
+}catch(e){box.textContent='Не удалось загрузить фото. Проверьте интернет и обновите страницу.'}}
 function show(){const h=location.hash.slice(1),p=P.find(x=>x.id==h);
-m.innerHTML=p?`<p><a style="color:inherit" href="#${p.k}">← ${T[p.k]}</a></p><article><h1>${p.n}</h1><dl><dt>Цена (примерно)</dt><dd>${p.a[1]} тыс. ₽</dd><dt>Продолжительность жизни</dt><dd>${p.a[2]} лет</dd><dt>Характер</dt><dd>${p.a[3]}</dd><dt>Возможные проблемы</dt><dd>${p.a[4]}</dd></dl></article>`
+m.innerHTML=p?`<p><a style="color:inherit" href="#${p.k}">← ${T[p.k]}</a></p><article><h1>${p.n}</h1><div id="ph">Загружаю фото…</div><dl><dt>Цена (примерно)</dt><dd>${p.a[1]} тыс. ₽</dd><dt>Продолжительность жизни</dt><dd>${p.a[2]} лет</dd><dt>Характер</dt><dd>${p.a[3]}</dd><dt>Возможные проблемы</dt><dd>${p.a[4]}</dd></dl></article>`
 :T[h]?`<h1>${T[h]}</h1><p>${I[h]}</p>${h=='cats'||h=='dogs'?list(h):''}`
-:'<h1>Кого хотите завести?</h1><p>Выберите раздел выше или начните набирать название в поиске.</p>';scrollTo(0,0)}
+:'<h1>Кого хотите завести?</h1><p>Выберите раздел выше или начните набирать название в поиске.</p>';if(p)photos(p);scrollTo(0,0)}
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').trim();
 function dist(a,b){let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let d=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const t=r[j];r[j]=Math.min(t+1,r[j-1]+1,d+(a[i-1]!=b[j-1]));d=t}}return r[b.length]}
 function score(n,v){n=norm(n);if(n.includes(v))return n.startsWith(v)?0:.5;if(v.length<3)return 9;const d=Math.min(...[n,...n.split(/[\s()-]+/)].map(w=>dist(v,w.slice(0,v.length))));return d<=Math.ceil(v.length/4)?d:9}
